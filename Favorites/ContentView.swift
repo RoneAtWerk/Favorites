@@ -1,24 +1,25 @@
-//
-// ContentView.swift : Favorites
-//
-// Copyright © 2025 Auburn University.
-// All Rights Reserved.
-
-
 import SwiftUI
 
 struct ContentView: View {
+    @EnvironmentObject var viewModel: FavoritesViewModel
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            HomeView()
+                .tabItem {
+                    Label("Home", systemImage: "house.fill")
+                }
+            
+            FavoritesView()
+                .tabItem {
+                    Label("Favorites", systemImage: "heart.fill")
+                }
+            
+            SettingsView()
+                .tabItem {
+                    Label("Settings", systemImage: "gearshape.fill")
+                }
         }
-        .padding()
+        .preferredColorScheme(viewModel.isDarkMode ? .dark : .light)
     }
-}
-
-#Preview {
-    ContentView()
 }
